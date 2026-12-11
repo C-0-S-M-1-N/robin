@@ -43,7 +43,7 @@ def build_line(pods, colors):
         # parts.append(" ".join(f"{k} {v}" for k, v in data.items()))
     return " ".join(parts)
 
-def build_line_pods(pods)
+def build_line_pods(pods):
     parts = []
     for pod in pods:
         parts.append(f"{pod.angle()}")

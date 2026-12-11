@@ -13,7 +13,7 @@ USBbuffer::int_type USBbuffer::underflow(){
     while((c = next_()) == -1){
         vex::this_thread::sleep_for(5);
     }
-    char ch = static_cast<char>(c);
+    ch = static_cast<char>(c);
     setg(&ch, &ch, &ch + 1);
     return traits_type::to_int_type(ch);
 }

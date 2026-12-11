@@ -5,16 +5,16 @@
 #include "vex_thread.h"
 
 #define POD_LEFT 1
-#define POD_BACK 2
-#define POD_RIGHT 3
+#define POD_BACK 0
+#define POD_RIGHT 2
 
-#define LATCH_LEFT 1
-#define LATCH_RIGHT 2
-#define STORAGE 3
+#define LATCH_LEFT 0
+#define LATCH_RIGHT 1
+#define STORAGE 2
 
 struct packet {
     vex::color colors[3];
-    float angles[3]; // angle in radians
+    double angles[3]; // angle in radians
 };
 
 void readData();

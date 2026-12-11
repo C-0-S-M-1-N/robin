@@ -9,11 +9,14 @@
 using VexLib::Pose2D;
 
 void initSwerve(){
-    pod[0] = new DiffyPod(vex::PORT1, vex::PORT2, false);
-    pod[1] = new DiffyPod(vex::PORT3, vex::PORT4, false);
-    pod[2] = new DiffyPod(vex::PORT5, vex::PORT6, false);
+    pod[0] = new DiffyPod(vex::PORT15, vex::PORT17, false,
+                          {.P = 0.6, .I = 0, .D = 0.0004, .F = 0}); // back
+    pod[1] = new DiffyPod(vex::PORT16, vex::PORT18, false,
+                          {.P = 0.6, .I = 0, .D = 0.0004, .F = 0}); // right
+    pod[2] = new DiffyPod(vex::PORT19, vex::PORT20, false,
+                          {.P = 0.6, .I = 0, .D = 0.0004, .F = 0}); // left
     kinematics = new VexLib::Swerve(
-        {Pose2D(1, 0), Pose2D(-1/2.0, sqrt(3) / 2), Pose2D(-1/2, -sqrt(3) / 2)},
+        {Pose2D(1, 0), Pose2D(-1/2.0, sqrt(3) / 2), Pose2D(-1/2.0, -sqrt(3) / 2)},
         {
             [](Pose2D p){ pod[0]->setVect(p); },
             [](Pose2D p){ pod[1]->setVect(p); },

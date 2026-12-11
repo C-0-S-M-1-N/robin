@@ -1,3 +1,4 @@
+#include "vex.h"
 #ifndef TEST
 #include "SwerveImpl.hpp"
 #include "VexLib/Localizer.hpp"
@@ -37,12 +38,14 @@ static double wrapPi(double a){ return std::remainder(a, 2 * M_PI); }
 
 void DiffyPod::setAngle(VexLib::AngleUnits a, float angle){
     yaw = VexLib::convertAngles(a, VexLib::rad, angle);
+    yaw = wrapPi(yaw);
 }
+
+extern vex::brain Brain;
 
 void DiffyPod::setVect(const Pose2D& p){
 	double mod = VexLib::getDistance(Pose2D(), p);
 	double angle = (p.x == 0 && p.y == 0 ? yaw : std::atan2(p.y, p.x));
-
 	//mod = p.x * std::cos(angle) + p.y * std::sin(angle);
 
 	if(std::abs(mod) > 0.005)
@@ -57,9 +60,12 @@ void DiffyPod::setVect(const Pose2D& p){
 		angle += M_PI;
 	}
 	//mod = 0;
-    mod *= 0.6;
+    //mod *= 0;
 
 	double steer = pid.getPowerOutput(angle);
+    Brain.Screen.clearLine();
+    Brain.Screen.print("%lf", steer);
+    Brain.Screen.newLine();
 	
 	mod *= std::max(std::cos(std::abs(angle)), 0.0);
 

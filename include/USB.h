@@ -9,6 +9,7 @@
 
 class USBbuffer : public std::streambuf {
     std::function<int()> next_;
+    char ch;
 public:
     explicit USBbuffer(std::function<int()> f);
 protected:

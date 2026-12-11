@@ -35,14 +35,17 @@ void readData(){
     uint16_t x;
     //uint16_t color[4], col;
     //char c;
-    while("false"){
+    while(1){
+        uout << "ACK" << std::endl; // send ACK command so the PI gives us a new line
         for(int i = 0; i < 3; i ++){
             uin >> x;
-            x = ((x + STEPS / 2) % STEPS + STEPS) % STEPS - STEPS / 2;
             readMux.lock();
-            DataFromPI.angles[i] = x * 2.0 * M_PI / STEPS;
+            DataFromPI.angles[i] = x * 2.0f * (float)M_PI / STEPS;
+            DataFromPI.angles[i] -= M_PI;
+            //DataFromPI.angles[i] = x;
             readMux.unlock();
         }
+        uin.ignore(1024, '\n');
         // skip this we dont have the sensors
         /*
         for(int i = 0; i < 3; i ++){
@@ -64,7 +67,6 @@ void readData(){
             readMux.unlock();
         }
             */
-        uout << '\n'; // send ACK command so the PI gives us a new line
 
     }
 }
