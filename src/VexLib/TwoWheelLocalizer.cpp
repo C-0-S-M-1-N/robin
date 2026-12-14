@@ -46,7 +46,7 @@ void TwoWheelLocalizer::update(){
 	double fwd = getDX(CDU) - perpendicularWheelPos.getX(CDU) * dH;
 	Pose2D dpose;
 	
-	if(fabs(dH) <= VexLib::convertAngles(VexLib::AngleUnits::deg, CAU, 1) || 1){
+	if(fabs(dH) <= VexLib::convertAngles(VexLib::AngleUnits::deg, CAU, 1)){
 		//hotfix:
 		double midH = heading - dH / 2.0;
 		midH = heading;

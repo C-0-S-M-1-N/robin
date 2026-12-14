@@ -15,6 +15,7 @@ namespace VexLib{
 
 class TwoWheelLocalizer: public Localizer {
 	Pose2D parallelWheelPos, perpendicularWheelPos;
+public:
 	std::function<double(AngleUnits)> getAngle;	
 	std::function<double(DistanceUnits)> getDX;
 	std::function<double(DistanceUnits)> getDY;

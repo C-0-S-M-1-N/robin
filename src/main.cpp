@@ -4,6 +4,7 @@
 #include "VexLib/SwerveKinematics.hpp"
 #include "VexLib/Units.hpp"
 #include "VexLib/VexLib.hpp"
+#include "debug.hpp"
 #include "readFromPI.hpp"
 #include "vex.h"
 #include "vex_controller.h"
@@ -11,6 +12,7 @@
 #include "vex_thread.h"
 #include "Inits.hpp"
 #include <ios>
+#include <memory>
 using VexLib::Pose2D;
 
 #define vexlib_to_rad(x) VexLib::convertAngles(VexLib::deg, VexLib::rad, x)
@@ -39,33 +41,31 @@ void updateSwerve(const Pose2D& dir){
     kinematics->drive(dir);
 }
 
+extern vex::rotation parallel, 
+              perpendicular;
+
 int main(){
     VOLTAGE = Brain.Battery.voltage(vex::volt);
     initLocalizer();
     initSwerve();
-    vex::thread t = vex::thread(readData);
+    //vex::thread piDataRead = vex::thread(readData);
+    vex::thread localizerUpdate = vex::thread([](){ while(1) localizer->update(); });
     vex::controller c(vex::primary);
+
+	std::function<double(VexLib::AngleUnits)> getAngle = 
+    ;
+	std::function<double(DistanceUnits)> getDX;
+	std::function<double(DistanceUnits)> getDY;
 
     while(1){
         Brain.Screen.setCursor(1, 1);
-        Brain.Screen.clearLine(1);
-        Brain.Screen.clearLine(2);
-        Brain.Screen.clearLine(3);
-        Brain.Screen.clearLine(4);
-
-        Brain.Screen.print("a1: %lf", getAngle(POD_BACK, VexLib::deg));
-        Brain.Screen.newLine();
-
-        Brain.Screen.print("a2: %lf", getAngle(POD_LEFT, VexLib::deg));
-        Brain.Screen.newLine();
-
-        Brain.Screen.print("a3: %lf", getAngle(POD_RIGHT, VexLib::deg));
-        Brain.Screen.newLine();
         
         Pose2D p = {c.Axis3.position() / 100.0, c.Axis4.position() / 100.0, c.Axis1.position() / 100.0};
 
-        updateSwerve(p);
-        
+        //updateSwerve(p);
+        debugLocalizerData(Brain);
+        Brain.Screen.clearLine();
+        Brain.Screen.print("||: %f")
         vex::wait(60, vex::msec);
     }
 }

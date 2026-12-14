@@ -25,14 +25,16 @@ void initSwerve(){
     );
 }
 
-vex::rotation parallel(vex::PORT10, false), 
-              perpendicular(vex::PORT11, false);
-vex::inertial imu(vex::PORT20);
+vex::rotation parallel(vex::PORT6, false), 
+              perpendicular(vex::PORT9, false);
+vex::inertial imu(vex::PORT21);
 
 void initLocalizer(){
     parallel.resetPosition();
     perpendicular.resetPosition();
-    imu.resetHeading();
+    imu.startCalibration();
+    while(imu.isCalibrating());
+    //imu.resetHeading();
     localizer = new VexLib::TwoWheelLocalizer(
         Pose2D(0, 0),
         Pose2D(0, 0),
@@ -41,6 +43,8 @@ void initLocalizer(){
             static double lastRead = 0;
             double read = parallel.position(vex::deg);
             double dr = read - lastRead;
+            while(dr <= -180) dr += 180;
+            while(dr >= 180) dr += 180;
             lastRead = read;
 
             double dx = dr * M_PI * ODO_WHEEL_DIAMETER_MM;
@@ -50,6 +54,8 @@ void initLocalizer(){
             static double lastRead = 0;
             double read = perpendicular.position(vex::deg);
             double dr = read - lastRead;
+            while(dr <= -180) dr += 180;
+            while(dr >= 180) dr += 180;
             lastRead = read;
 
             double dy = dr * M_PI * ODO_WHEEL_DIAMETER_MM;
