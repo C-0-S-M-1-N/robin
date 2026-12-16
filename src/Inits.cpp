@@ -32,7 +32,8 @@ vex::inertial imu(vex::PORT21);
 void initLocalizer(){
     parallel.resetPosition();
     perpendicular.resetPosition();
-    imu.startCalibration();
+    //imu.startCalibration();
+    imu.calibrate();
     while(imu.isCalibrating());
     //imu.resetHeading();
     localizer = new VexLib::TwoWheelLocalizer(
@@ -47,7 +48,7 @@ void initLocalizer(){
             while(dr >= 180) dr += 180;
             lastRead = read;
 
-            double dx = dr * M_PI * ODO_WHEEL_DIAMETER_MM;
+            double dx = VexLib::convertAngles(VexLib::deg, VexLib::rad, dr) * M_PI * ODO_WHEEL_DIAMETER_MM;
             return VexLib::convertDistance(VexLib::mm, d, dx);
         },
         [](VexLib::DistanceUnits d){
@@ -58,7 +59,7 @@ void initLocalizer(){
             while(dr >= 180) dr += 180;
             lastRead = read;
 
-            double dy = dr * M_PI * ODO_WHEEL_DIAMETER_MM;
+            double dy = VexLib::convertAngles(VexLib::deg, VexLib::rad, dr) * M_PI * ODO_WHEEL_DIAMETER_MM;
             return VexLib::convertDistance(VexLib::mm, d, dy);
         }
     );

@@ -46,7 +46,7 @@ void TwoWheelLocalizer::update(){
 	double fwd = getDX(CDU) - perpendicularWheelPos.getX(CDU) * dH;
 	Pose2D dpose;
 	
-	if(fabs(dH) <= VexLib::convertAngles(VexLib::AngleUnits::deg, CAU, 1)){
+	if(fabs(dH) <= VexLib::convertAngles(VexLib::AngleUnits::deg, CAU, 5)){
 		//hotfix:
 		double midH = heading - dH / 2.0;
 		midH = heading;
@@ -60,9 +60,14 @@ void TwoWheelLocalizer::update(){
 		);
 	} else {
 		// 2nd order estimation (asume constant velocity on both movement and spin)
-		dpose = Pose2D(
-				fwd / dH * sin(dH) - strf / dH * (1 - cos(dH)),
-				fwd / dH * (1 - cos(dH)) + strf / dH * sin(dH),
+	    
+        double diffSin = sin(heading) - sin(currentPos.getH(VexLib::rad));
+        double sumCos = cos(heading) + cos(currentPos.getH(VexLib::rad));
+        double diffCos = cos(heading) - cos(currentPos.getH(VexLib::rad));
+
+        dpose = Pose2D(
+                fwd / dH * diffSin + strf / dH * sumCos,
+                strf / dH * diffSin - fwd / dH * diffCos,
 				dH,
 				CDU,
 				VexLib::AngleUnits::rad
