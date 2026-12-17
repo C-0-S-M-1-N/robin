@@ -1,4 +1,5 @@
 #include "vex.h"
+#include "vex_global.h"
 #ifndef TEST
 #include "SwerveImpl.hpp"
 #include "VexLib/Localizer.hpp"
@@ -11,7 +12,7 @@ using VexLib::Pose2D;
 extern float VOLTAGE;
 
 DiffyPod::DiffyPod(int32_t P1, int32_t P2, bool reverse, const VexLib::PIDFCoefficients& pidc):
-		M1(P1, vex::gearSetting::ratio6_1 , reverse), M2(P2, vex::gearSetting::ratio6_1, reverse),
+		M1(P1, vex::gearSetting::ratio6_1 , reverse), M2(P2, vex::gearSetting::ratio6_1, reverse, double RPM),
 		pid(pidc)
 {
 	yaw = 0;
@@ -61,7 +62,6 @@ void DiffyPod::setVect(const Pose2D& p){
 	}
 	//mod = 0;
     //mod *= 0;
-
 	double steer = pid.getPowerOutput(angle);
     Brain.Screen.clearLine();
     Brain.Screen.print("%lf", steer);
@@ -76,8 +76,9 @@ void DiffyPod::setVect(const Pose2D& p){
 	double max = std::max({std::abs(p1), std::abs(p2), 1.0});
 	p1 /= max;
 	p2 /= max;
-	M1.spin(vex::fwd, p1 * VOLTAGE, vex::volt);
-	M2.spin(vex::fwd, p2 * VOLTAGE, vex::volt);
+    //M1.spin(vex::fwd, p1 * M1.)
+    M1.spin(vex::fwd, p1 * 100.0, vex::pct);
+    M2.spin(vex::fwd, p2 * 100.0, vex::pct);
 }
 
 float DiffyPod::getAngle() const { return yaw; }

@@ -14,14 +14,12 @@
 #include "vex_thread.h"
 #include "Inits.hpp"
 #include "vex_units.h"
-#include <ios>
-#include <memory>
 using VexLib::Pose2D;
 
 #define vexlib_to_rad(x) VexLib::convertAngles(VexLib::deg, VexLib::rad, x)
 #define BACK_OFF vexlib_to_rad(-74)
 #define LEFT_OFF vexlib_to_rad(135.8)
-#define RIGHT_OFF vexlib_to_rad(120)
+#define RIGHT_OFF vexlib_to_rad(-148)
 
 vex::brain Brain;
 
